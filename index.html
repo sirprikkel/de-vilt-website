@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="De Vilt — Natuurgebied bij Beugen. Dode Maasarm met ooievaars, watervogels en prachtige wandelpaden. 4.6 sterren op Google. Vrij toegankelijk.">
+  <title>De Vilt — Natuurgebied Beugen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#228B22',
+            'forest-dark': '#1A6B1A',
+            earth: '#8B4513',
+            'earth-light': '#A0522D',
+            sky: '#87CEEB',
+            'sky-deep': '#5BA3C9',
+            cream: '#F5F5DC',
+            'cream-dark': '#EDE8D0',
+            marsh: '#6B8E23',
+            dark: '#2C2415',
+          },
+          fontFamily: {
+            serif: ['Lora', 'serif'],
+            sans: ['Raleway', 'sans-serif'],
+          },
+          borderRadius: { 'organic': '24px', 'organic-sm': '16px' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://analytics.code-lieshout.nl/prikkel" data-website-id="6215c0f0-9e8e-4cb7-8e7b-507fd2fb0e8b"></script>
+  <style>
+    body { font-family: 'Raleway', sans-serif; }
+    h1, h2, h3 { font-family: 'Lora', serif; }
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(34,139,34,0.05) 0%, rgba(44,36,21,0.8) 100%);
+    }
+    .photo-card {
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .photo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(34,139,34,0.12);
+    }
+    .story-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .story-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(44,36,21,0.95); z-index:100; justify-content:center; align-items:center; cursor:pointer; }
+    .lightbox.active { display:flex; }
+    .lightbox img { max-width:90vw; max-height:90vh; border-radius:24px; object-fit:contain; }
+  </style>
+</head>
+<body class="bg-cream text-dark">
+
+  <!-- Navbar -->
+  <nav class="bg-cream/90 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-cream-dark">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+          <div class="w-10 h-10 bg-forest rounded-full flex items-center justify-center" style="box-shadow: 0 4px 12px rgba(34,139,34,0.2);">
+            <svg class="w-6 h-6 text-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <span class="font-serif font-semibold text-forest text-lg">De Vilt</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#verhaal" class="text-dark/60 hover:text-forest cursor-pointer transition-colors duration-200">Het verhaal</a>
+          <a href="#natuur" class="text-dark/60 hover:text-forest cursor-pointer transition-colors duration-200">Natuur</a>
+          <a href="#fotos" class="text-dark/60 hover:text-forest cursor-pointer transition-colors duration-200">Foto's</a>
+          <a href="#bezoek" class="bg-forest text-cream px-5 py-2.5 rounded-organic-sm font-medium cursor-pointer hover:bg-forest-dark transition-colors duration-200">Route</a>
+        </div>
+        <button id="menuBtn" class="md:hidden p-2 cursor-pointer" aria-label="Menu">
+          <svg class="w-6 h-6 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-cream-dark">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#verhaal" class="block text-dark/60 cursor-pointer">Het verhaal</a>
+        <a href="#natuur" class="block text-dark/60 cursor-pointer">Natuur</a>
+        <a href="#fotos" class="block text-dark/60 cursor-pointer">Foto's</a>
+        <a href="#bezoek" class="block bg-forest text-cream px-5 py-2.5 rounded-organic-sm font-medium text-center cursor-pointer">Route</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-end pt-16">
+    <div class="absolute inset-0">
+      <img src="images/google_place_1.jpg" alt="De Vilt — dode Maasarm bij Beugen" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pb-20 w-full">
+      <div class="max-w-2xl">
+        <p class="text-sky text-sm tracking-widest uppercase mb-4">Natuurgebied · Beugen</p>
+        <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-cream leading-tight mb-6">
+          De Vilt
+        </h1>
+        <p class="text-cream/80 text-lg md:text-xl leading-relaxed mb-8">
+          Een dode Maasarm waar de tijd lijkt stil te staan. Ooievaars, watervogels en prachtige natuur bij Beugen.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://maps.google.com/?q=De+Vilt+Beugen" target="_blank" rel="noopener" class="bg-forest hover:bg-forest-dark text-cream font-semibold px-8 py-3.5 rounded-organic-sm text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center gap-2" style="box-shadow: 0 8px 32px rgba(34,139,34,0.2);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Route plannen
+          </a>
+          <a href="#verhaal" class="border-2 border-cream/50 text-cream hover:bg-cream hover:text-forest font-semibold px-8 py-3.5 rounded-organic-sm text-center cursor-pointer transition-all duration-300">
+            Ontdek het verhaal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="bg-earth text-cream py-10">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="text-3xl md:text-4xl font-serif font-bold text-sky">4.6</div>
+          <div class="text-cream/60 text-sm mt-1">Google rating ⭐</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl md:text-4xl font-serif font-bold text-sky">24/7</div>
+          <div class="text-cream/60 text-sm mt-1">Altijd toegankelijk</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl md:text-4xl font-serif font-bold text-sky">Gratis</div>
+          <div class="text-cream/60 text-sm mt-1">Vrij toegankelijk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verhaal sectie 1 -->
+  <section id="verhaal" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="story-section grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-marsh text-sm tracking-widest uppercase mb-4">De Maasarm</p>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark mb-6">Een landschap gevormd door water</h2>
+          <p class="text-dark/60 leading-loose mb-4">
+            De Vilt in Beugen is als een zachte adem van de natuur, een plek waar de tijd lijkt stil te staan. Deze dode Maasarm is een restant van de Maas die ooit hier haar loop had.
+          </p>
+          <p class="text-dark/60 leading-loose">
+            Vandaag is het een prachtig natuurgebied om te wandelen. Het water, de rust, en de natuur vormen samen een unieke ervaring.
+          </p>
+        </div>
+        <div>
+          <img src="images/google_place_2.jpg" alt="Dode Maasarm De Vilt" class="rounded-organic shadow-lg w-full" style="box-shadow: 0 8px 32px rgba(0,0,0,0.08);" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verhaal sectie 2 — Natuur -->
+  <section id="natuur" class="py-24 bg-cream-dark">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="story-section grid md:grid-cols-2 gap-16 items-center">
+        <div class="order-2 md:order-1">
+          <img src="images/google_place_3.jpg" alt="Ooievaars bij De Vilt" class="rounded-organic shadow-lg w-full" style="box-shadow: 0 8px 32px rgba(0,0,0,0.08);" loading="lazy">
+        </div>
+        <div class="order-1 md:order-2">
+          <p class="text-marsh text-sm tracking-widest uppercase mb-4">Wildlife</p>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark mb-6">Ooievaars en watervogels</h2>
+          <p class="text-dark/60 leading-loose mb-4">
+            De jonge ooievaars broeden hier elk jaar. Het gebied is rijk aan watervogels en biedt een bijzondere kijk op het leven langs het water.
+          </p>
+          <p class="text-dark/60 leading-loose">
+            Prachtige natuur waar je uren kunt wandelen en genieten van de stilte.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto's -->
+  <section id="fotos" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-marsh text-sm tracking-widest uppercase mb-4">Beelden</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark">De Vilt in beeld</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+        <div class="photo-card rounded-organic overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_1.jpg" alt="De Vilt overzicht" class="w-full h-48 md:h-72 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_2.jpg" alt="Water bij De Vilt" class="w-full h-48 md:h-72 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_3.jpg" alt="Natuur De Vilt" class="w-full h-48 md:h-72 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_4.jpg" alt="Wandelpad De Vilt" class="w-full h-48 md:h-72 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-organic overflow-hidden cursor-pointer md:col-span-2" onclick="openLightbox(this)">
+          <img src="images/google_place_5.jpg" alt="De Vilt Beugen" class="w-full h-48 md:h-72 object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-24 bg-cream-dark">
+    <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-marsh text-sm tracking-widest uppercase mb-4">Bezoekers</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark mb-2">Wat zij zeggen</h2>
+        <p class="text-dark/40 mt-2">4.6/5 ⭐ — 9 reviews op Google</p>
+      </div>
+      <div class="space-y-8">
+        <div class="bg-cream rounded-organic p-8" style="box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <p class="text-dark/70 italic leading-relaxed text-lg mb-4">"De Vilt in Beugen is als een zachte adem van de natuur, een plek waar de tijd lijkt stil te staan."</p>
+          <p class="text-earth text-sm font-medium">Erro Dean · ⭐⭐⭐⭐⭐</p>
+        </div>
+        <div class="bg-cream rounded-organic p-8" style="box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <p class="text-dark/70 italic leading-relaxed text-lg mb-4">"Prachtig gebied om te wandelen"</p>
+          <p class="text-earth text-sm font-medium">Bianca van de Kolk · ⭐⭐⭐⭐⭐</p>
+        </div>
+        <div class="bg-cream rounded-organic p-8" style="box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <p class="text-dark/70 italic leading-relaxed text-lg mb-4">"Deze dode Maasarm is erg mooi"</p>
+          <p class="text-earth text-sm font-medium">Harrie Janssen · ⭐⭐⭐⭐</p>
+        </div>
+        <div class="bg-cream rounded-organic p-8" style="box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <p class="text-dark/70 italic leading-relaxed text-lg mb-4">"De jonge ooievaars zijn nog niet uitgevlogen."</p>
+          <p class="text-earth text-sm font-medium">Wilm de R · ⭐⭐⭐⭐⭐</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bezoek -->
+  <section id="bezoek" class="py-24 bg-earth text-cream">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-sky text-sm tracking-widest uppercase mb-4">Bezoek</p>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold mb-8">Kom naar De Vilt</h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-sky flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <h3 class="font-semibold text-cream">Locatie</h3>
+                <p class="text-cream/70">5835 CP Beugen, Nederland</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-sky flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <h3 class="font-semibold text-cream">Toegang</h3>
+                <p class="text-cream/70">Gratis — vrij toegankelijk, 24/7</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=De+Vilt+Beugen" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-forest text-cream font-semibold px-8 py-3.5 rounded-organic-sm mt-10 cursor-pointer hover:bg-forest-dark transition-colors duration-200" style="box-shadow: 0 8px 32px rgba(34,139,34,0.2);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+        <div class="rounded-organic overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+          <iframe
+            src="https://maps.google.com/maps?q=De+Vilt+Beugen&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Locatie De Vilt"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-cream/40 py-12">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <p class="font-serif text-cream/60 text-lg mb-2">De Vilt</p>
+      <p class="text-cream/30 text-sm mb-6">Natuurgebied · Beugen · Noord-Brabant</p>
+      <p class="text-cream/20 text-xs">Gebouwd door <a href="https://www.code-lieshout.nl" class="text-marsh/60 hover:text-cream cursor-pointer transition-colors duration-300">Code Lieshout</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Vergroot">
+  </div>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function() { document.getElementById('mobileMenu').classList.toggle('hidden'); });
+    function openLightbox(el) { const img=el.querySelector('img'); document.getElementById('lightboxImg').src=img.src; document.getElementById('lightboxImg').alt=img.alt; document.getElementById('lightbox').classList.add('active'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+    document.addEventListener('keydown', function(e) { if(e.key==='Escape') closeLightbox(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const t=document.querySelector(this.getAttribute('href')); if(t){t.scrollIntoView({behavior:'smooth',block:'start'}); document.getElementById('mobileMenu').classList.add('hidden');} }); });
+
+    // Scroll reveal for story sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.story-section').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
